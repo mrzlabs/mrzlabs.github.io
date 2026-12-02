@@ -37,7 +37,7 @@
   .btn.sec:hover { background:var(--card); }
   .btn:focus-visible, a:focus-visible { outline:3px solid var(--teja); outline-offset:3px; }
   .hero-art { background:var(--card); border:1px solid var(--linea); border-radius:32px; padding:14px; }
-  .hero-art svg { width:100%; height:auto; display:block; }
+  .hero-art img { width:100%; height:auto; display:block; border-radius:20px; }
 
   section { padding:72px 0; border-top:1px solid var(--linea); }
   .tres { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
@@ -52,7 +52,7 @@
 
   .duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:40px; }
   .asistente { background:var(--card); border:1px solid var(--linea); border-radius:28px; padding:28px; display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:center; }
-  .asistente svg { width:100%; height:auto; display:block; }
+  .asistente img { width:100%; height:auto; display:block; }
   .asistente .rol { font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--teja); margin:0 0 8px; }
   .asistente p { margin:8px 0 0; font-size:15px; color:var(--suave); }
 
@@ -106,7 +106,7 @@
         <a class="btn sec" href="#casos">Ver trabajo real</a>
       </div>
     </div>
-    <div class="hero-art" id="hero" role="img" aria-label="Tón, un copetón con gorro, y Bruma, una rana de páramo, juntos"></div>
+    <div class="hero-art"><img src="img/duo.webp" width="1000" height="1000" alt="Tón, un copetón con gorro, y Bruma, una rana de páramo, consultando una tableta frente a las montañas"></div>
   </header>
 </div>
 
@@ -138,11 +138,11 @@
   <p class="sub">Todo lo que se documenta en tu negocio queda disponible para las dos voces.</p>
   <div class="duo">
     <article class="asistente">
-      <div id="ton" aria-hidden="true"></div>
+      <img src="img/ton.webp" width="651" height="700" alt="" loading="lazy">
       <div><p class="rol">Tón · guía</p><h3>Explica y orienta</h3><p>Responde cómo se hace cada cosa, paso a paso, con el lenguaje del equipo y con el proceso vigente.</p></div>
     </article>
     <article class="asistente">
-      <div id="bruma" aria-hidden="true"></div>
+      <img src="img/bruma.webp" width="700" height="657" alt="" loading="lazy">
       <div><p class="rol">Bruma · exploradora</p><h3>Pregunta y recoge</h3><p>Pide los datos que faltan, confirma antes de actuar y deja el registro listo para seguir.</p></div>
     </article>
   </div>
@@ -183,12 +183,5 @@
 
 <footer><div class="wrap">MRZ Labs · Tón &amp; Bruma</div></footer>
 
-<script src="mascota.js"></script>
-<script>
-  const M = Mascota, $ = id => document.getElementById(id);
-  $('hero').innerHTML = M.duo();
-  $('ton').innerHTML = M.ton('explicando');
-  $('bruma').innerHTML = M.bruma('preguntando');
-</script>
 </body>
 </html>
