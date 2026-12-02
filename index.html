@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRZ Labs · Tón &amp; Bruma, los asistentes que conocen tus procesos</title>
+<meta name="description" content="Documento cómo trabaja tu negocio, automatizo lo repetitivo y dejo asistentes que responden con ese conocimiento. Casos reales, código abierto y una forma clara de empezar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --verde:#1A5F58; --turq:#2E9A8C; --teja:#D2703C; --tinta:#16221F; --papel:#F5F2EA; --card:#E6E2D8; --linea:#D4CFC1; --suave:#56605C; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  h1,h2,h3 { font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:800; letter-spacing:-.03em; line-height:1.02; margin:0; }
+  h1 { font-size:clamp(3rem,8.5vw,5.75rem); }
+  h2 { font-size:clamp(1.9rem,4.6vw,3rem); }
+  h3 { font-size:1.35rem; letter-spacing:-.02em; }
+  .eyebrow { font:500 12px/1 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); margin:0 0 16px; }
+  .sub { color:var(--suave); max-width:52ch; margin:18px 0 0; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0; font:500 13px/1 'IBM Plex Mono',monospace; letter-spacing:.04em; }
+  nav .marca { font:800 18px/1 'Bricolage Grotesque',sans-serif; letter-spacing:-.02em; text-decoration:none; }
+  nav .links { display:flex; gap:22px; }
+  nav .links a { text-decoration:none; color:var(--suave); }
+  nav .links a:hover { color:var(--tinta); }
+
+  .hero { display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center; padding:40px 0 72px; }
+  .hero .lede { font-size:1.3rem; line-height:1.45; max-width:36ch; margin:22px 0 0; }
+  .acciones { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; font:600 15px 'IBM Plex Sans',sans-serif; text-decoration:none; border:1.5px solid var(--verde); }
+  .btn.pri { background:var(--verde); color:var(--papel); }
+  .btn.pri:hover { background:var(--tinta); border-color:var(--tinta); }
+  .btn.sec { color:var(--verde); }
+  .btn.sec:hover { background:var(--card); }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--teja); outline-offset:3px; }
+  .hero-art { background:var(--card); border:1px solid var(--linea); border-radius:32px; padding:14px; }
+  .hero-art svg { width:100%; height:auto; display:block; }
+
+  section { padding:72px 0; border-top:1px solid var(--linea); }
+  .tres { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
+  .tres > div { padding-top:18px; border-top:3px solid var(--verde); }
+  .tres p { margin:10px 0 0; color:var(--suave); }
+
+  .pasos { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:40px; counter-reset:p; }
+  .paso { background:var(--card); border:1px solid var(--linea); border-radius:20px; padding:24px; counter-increment:p; }
+  .paso::before { content:'0' counter(p); font:500 12px/1 'IBM Plex Mono',monospace; color:var(--teja); letter-spacing:.08em; }
+  .paso h3 { margin:14px 0 8px; }
+  .paso p { margin:0; font-size:15px; color:var(--suave); }
+
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:40px; }
+  .asistente { background:var(--card); border:1px solid var(--linea); border-radius:28px; padding:28px; display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:center; }
+  .asistente svg { width:100%; height:auto; display:block; }
+  .asistente .rol { font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--teja); margin:0 0 8px; }
+  .asistente p { margin:8px 0 0; font-size:15px; color:var(--suave); }
+
+  .casos { margin-top:36px; border-top:1px solid var(--linea); }
+  .caso { display:grid; grid-template-columns:200px 1fr 110px; gap:24px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--linea); text-decoration:none; }
+  .caso:hover h3 { color:var(--verde); }
+  .caso p { margin:0; color:var(--suave); font-size:15.5px; }
+  .caso .estado { font:500 12px/1 'IBM Plex Mono',monospace; color:var(--suave); white-space:nowrap; text-align:right; }
+
+  .abierto { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px; }
+  .abierto a { display:block; text-decoration:none; background:var(--papel); border:1px solid var(--linea); border-radius:20px; padding:24px; }
+  .abierto a:hover { border-color:var(--verde); }
+  .abierto code { font:500 13px 'IBM Plex Mono',monospace; color:var(--verde); }
+  .abierto p { margin:10px 0 0; font-size:15px; color:var(--suave); }
+
+  .contacto { background:var(--verde); color:var(--papel); border-top:0; }
+  .contacto .eyebrow { color:#BFE3D6; }
+  .contacto .sub { color:#D9EEE8; }
+  .contacto .btn.pri { background:var(--papel); color:var(--verde); border-color:var(--papel); }
+  .contacto .btn.pri:hover { background:var(--card); }
+  .contacto .btn.sec { color:var(--papel); border-color:#BFE3D6; }
+  .contacto .btn.sec:hover { background:rgba(255,255,255,.1); }
+  footer { padding:32px 0 48px; color:var(--suave); font:400 12px/1.5 'IBM Plex Mono',monospace; }
+
+  @media (max-width:880px) {
+    .hero, .duo { grid-template-columns:1fr; }
+    .tres, .abierto { grid-template-columns:1fr; }
+    .pasos { grid-template-columns:repeat(2,1fr); }
+    .caso { grid-template-columns:1fr; gap:6px; }
+    nav .links { display:none; }
+  }
+  @media (max-width:520px) { .pasos { grid-template-columns:1fr; } .asistente { grid-template-columns:96px 1fr; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <a class="marca" href="#">MRZ Labs</a>
+    <div class="links"><a href="#metodo">Método</a><a href="#asistentes">Asistentes</a><a href="#casos">Casos</a><a href="#abierto">Abierto</a><a href="#contacto">Contacto</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Desarrollo y automatización de procesos</p>
+      <h1>Tón &amp; Bruma</h1>
+      <p class="lede">Los asistentes que conocen tus procesos.</p>
+      <p class="sub">Documento cómo trabaja tu negocio, automatizo lo repetitivo y dejo asistentes que responden con ese conocimiento, para que nada dependa de la memoria de una sola persona.</p>
+      <div class="acciones">
+        <a class="btn pri" href="#contacto">Cuéntame tu proceso</a>
+        <a class="btn sec" href="#casos">Ver trabajo real</a>
+      </div>
+    </div>
+    <div class="hero-art" id="hero" role="img" aria-label="Tón, un copetón con gorro, y Bruma, una rana de páramo, juntos"></div>
+  </header>
+</div>
+
+<section><div class="wrap">
+  <p class="eyebrow">Dónde se pierde el tiempo</p>
+  <h2>El conocimiento del negocio vive en pocas cabezas.</h2>
+  <div class="tres">
+    <div><h3>Procesos sueltos</h3><p>Hojas de cálculo, mensajes y costumbres que funcionan hasta que alguien falta o el negocio crece.</p></div>
+    <div><h3>Tareas repetidas a mano</h3><p>Registrar, copiar, conciliar y recordar. Trabajo necesario que no debería consumir a las personas.</p></div>
+    <div><h3>Preguntas sin respuesta a tiempo</h3><p>«¿Cómo se hace esto?» termina en una persona ocupada, o en un error evitable.</p></div>
+  </div>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+  <p class="eyebrow">Método</p>
+  <h2>Primero el proceso, después la herramienta.</h2>
+  <p class="sub">La tecnología llega al final. Antes se entiende y se escribe cómo funciona el trabajo.</p>
+  <div class="pasos">
+    <div class="paso"><h3>Entender</h3><p>Converso con quienes hacen el trabajo y reviso cómo se hace hoy, con sus excepciones.</p></div>
+    <div class="paso"><h3>Documentar</h3><p>Dejo el proceso por escrito: pasos, responsables, datos y decisiones.</p></div>
+    <div class="paso"><h3>Automatizar</h3><p>Resuelvo primero lo que más se repite, con la herramienta más simple que alcance.</p></div>
+    <div class="paso"><h3>Acompañar</h3><p>Entrego documentación y asistentes para que el equipo siga solo y el sistema pueda crecer.</p></div>
+  </div>
+</div></section>
+
+<section id="asistentes"><div class="wrap">
+  <p class="eyebrow">Los asistentes</p>
+  <h2>Dos roles, un mismo conocimiento.</h2>
+  <p class="sub">Todo lo que se documenta en tu negocio queda disponible para las dos voces.</p>
+  <div class="duo">
+    <article class="asistente">
+      <div id="ton" aria-hidden="true"></div>
+      <div><p class="rol">Tón · guía</p><h3>Explica y orienta</h3><p>Responde cómo se hace cada cosa, paso a paso, con el lenguaje del equipo y con el proceso vigente.</p></div>
+    </article>
+    <article class="asistente">
+      <div id="bruma" aria-hidden="true"></div>
+      <div><p class="rol">Bruma · exploradora</p><h3>Pregunta y recoge</h3><p>Pide los datos que faltan, confirma antes de actuar y deja el registro listo para seguir.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="casos"><div class="wrap">
+  <p class="eyebrow">Trabajo real</p>
+  <h2>Sistemas diseñados y documentados.</h2>
+  <p class="sub">Cada caso explica el problema, las decisiones y el estado actual. El código es privado; el diseño está abierto.</p>
+  <div class="casos">
+    <a class="caso" href="https://github.com/mrzlabs/casos-de-estudio/blob/main/casos/operux-crm.md"><h3>Operux CRM</h3><p>Un solo sistema para operar negocios de estilo y belleza: agenda, caja, inventario y reportes.</p><span class="estado">En desarrollo</span></a>
+    <a class="caso" href="https://github.com/mrzlabs/casos-de-estudio/blob/main/casos/floorux.md"><h3>FloorUX</h3><p>POS y CRM para bares y discotecas con varios locales y datos aislados por comercio.</p><span class="estado">En desarrollo</span></a>
+    <a class="caso" href="https://github.com/mrzlabs/casos-de-estudio/blob/main/casos/timecontrol-suite.md"><h3>TimeControl Suite</h3><p>Control de jornada con QR sobre Google Workspace, con horas ordinarias, nocturnas y extras.</p><span class="estado">v1.0</span></a>
+    <a class="caso" href="https://github.com/mrzlabs/casos-de-estudio/blob/main/casos/plataforma-afiliaciones.md"><h3>Afiliaciones</h3><p>Gestión de expedientes de afiliación a seguridad social, del sitio público al portal.</p><span class="estado">En piloto</span></a>
+    <a class="caso" href="https://github.com/mrzlabs/casos-de-estudio/blob/main/casos/ecosistema-mrz-labs.md"><h3>Organización</h3><p>Cómo mantener el contexto de muchos proyectos con una sola persona.</p><span class="estado">En uso</span></a>
+  </div>
+</div></section>
+
+<section id="abierto"><div class="wrap">
+  <p class="eyebrow">Código abierto</p>
+  <h2>Piezas que puedes usar hoy.</h2>
+  <div class="abierto">
+    <a href="https://github.com/mrzlabs/tpl-mrz-gas-starter"><code>tpl-mrz-gas-starter</code><p>Plantilla para arrancar un proyecto de Apps Script con clasp, ESLint, Prettier y CI.</p></a>
+    <a href="https://github.com/mrzlabs/lib-mrz-gas-utils"><code>lib-mrz-gas-utils</code><p>Utilidades sin dependencias: HTTP, reintentos, registro de eventos y Google Sheets.</p></a>
+    <a href="https://github.com/mrzlabs/learning-notes"><code>learning-notes</code><p>Notas sobre seguridad, automatización, versionado y organización de proyectos.</p></a>
+  </div>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="wrap">
+  <p class="eyebrow">Empezar</p>
+  <h2>Cuéntame cómo trabaja tu negocio.</h2>
+  <p class="sub">Basta con una descripción corta del proceso que más tiempo te quita. Te respondo con lo que veo posible y por dónde empezaría.</p>
+  <div class="acciones">
+    <a class="btn pri" id="mail" href="mailto:contacto@mrzlabs.anonaddy.com?subject=Mi%20proceso">Escribir</a>
+    <a class="btn sec" href="https://github.com/mrzlabs">Ver en GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">MRZ Labs · Tón &amp; Bruma</div></footer>
+
+<script src="mascota.js"></script>
+<script>
+  const M = Mascota, $ = id => document.getElementById(id);
+  $('hero').innerHTML = M.duo();
+  $('ton').innerHTML = M.ton('explicando');
+  $('bruma').innerHTML = M.bruma('preguntando');
+</script>
+</body>
+</html>
