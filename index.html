@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRZ Labs · Tón &amp; Bruma, los asistentes que conocen tus procesos</title>
 <meta name="description" content="Documento cómo trabaja tu negocio, automatizo lo repetitivo y dejo asistentes que responden con ese conocimiento. Casos reales, código abierto y una forma clara de empezar.">
+<meta property="og:title" content="MRZ Labs · Tón & Bruma">
+<meta property="og:description" content="Los asistentes que conocen tus procesos.">
+<meta property="og:image" content="https://mrzlabs.github.io/img/duo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +16,7 @@
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--papel); color:var(--tinta); font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif; }
   a { color:inherit; }
+  img { max-width:100%; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
   h1,h2,h3 { font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:800; letter-spacing:-.03em; line-height:1.02; margin:0; }
   h1 { font-size:clamp(3rem,8.5vw,5.75rem); }
@@ -27,7 +31,7 @@
   nav .links a { text-decoration:none; color:var(--suave); }
   nav .links a:hover { color:var(--tinta); }
 
-  .hero { display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center; padding:40px 0 72px; }
+  .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; padding:40px 0 72px; }
   .hero .lede { font-size:1.3rem; line-height:1.45; max-width:36ch; margin:22px 0 0; }
   .acciones { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
   .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; font:600 15px 'IBM Plex Sans',sans-serif; text-decoration:none; border:1.5px solid var(--verde); }
@@ -36,8 +40,8 @@
   .btn.sec { color:var(--verde); }
   .btn.sec:hover { background:var(--card); }
   .btn:focus-visible, a:focus-visible { outline:3px solid var(--teja); outline-offset:3px; }
-  .hero-art { background:var(--card); border:1px solid var(--linea); border-radius:32px; padding:14px; }
-  .hero-art img { width:100%; height:auto; display:block; border-radius:20px; }
+  .hero-art { border-radius:32px; overflow:hidden; border:1px solid var(--linea); }
+  .hero-art img { width:100%; height:auto; display:block; }
 
   section { padding:72px 0; border-top:1px solid var(--linea); }
   .tres { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
@@ -51,10 +55,29 @@
   .paso p { margin:0; font-size:15px; color:var(--suave); }
 
   .duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:40px; }
-  .asistente { background:var(--card); border:1px solid var(--linea); border-radius:28px; padding:28px; display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:center; }
+  .asistente { background:var(--card); border:1px solid var(--linea); border-radius:28px; padding:28px; display:grid; grid-template-columns:170px 1fr; gap:22px; align-items:center; }
   .asistente img { width:100%; height:auto; display:block; }
   .asistente .rol { font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--teja); margin:0 0 8px; }
   .asistente p { margin:8px 0 0; font-size:15px; color:var(--suave); }
+
+  .estados { margin-top:56px; }
+  .estados h3 { font-size:1.15rem; }
+  .poses { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-top:20px; }
+  .pose { background:var(--card); border:1px solid var(--linea); border-radius:20px; padding:14px 10px 12px; text-align:center; }
+  .pose img { width:100%; aspect-ratio:1; object-fit:contain; display:block; }
+  .pose b { display:block; font:500 12px/1.2 'IBM Plex Mono',monospace; letter-spacing:.04em; margin-top:8px; }
+  .pose span { display:block; font:400 11px/1.2 'IBM Plex Mono',monospace; color:var(--suave); margin-top:3px; }
+
+  .escena { position:relative; margin:0; }
+  .escena img { width:100%; height:auto; display:block; }
+  .escena figcaption { background:var(--tinta); color:#E9E5DA; font:400 13px/1.5 'IBM Plex Mono',monospace; padding:16px 24px; }
+  .escena figcaption .wrap { padding:0 24px; }
+  .escena.banda { border-top:1px solid var(--linea); }
+  .banda .texto { background:var(--tinta); padding:36px 0 40px; color:var(--papel); }
+  .banda .texto h2 { font-size:clamp(1.6rem,3.6vw,2.4rem); max-width:22ch; }
+  .banda .texto p { margin:10px 0 0; max-width:52ch; color:#E9E5DA; font-size:16px; }
+  .rincones { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:36px; }
+  .rincones img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:18px; display:block; border:1px solid var(--linea); }
 
   .casos { margin-top:36px; border-top:1px solid var(--linea); }
   .caso { display:grid; grid-template-columns:200px 1fr 110px; gap:24px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--linea); text-decoration:none; }
@@ -68,7 +91,8 @@
   .abierto code { font:500 13px 'IBM Plex Mono',monospace; color:var(--verde); }
   .abierto p { margin:10px 0 0; font-size:15px; color:var(--suave); }
 
-  .contacto { background:var(--verde); color:var(--papel); border-top:0; }
+  .contacto { position:relative; color:var(--papel); border-top:0; background:var(--verde) url(img/azotea-fondo.webp) center/cover; isolation:isolate; }
+  .contacto::before { content:''; position:absolute; inset:0; background:rgba(26,95,88,.9); z-index:-1; }
   .contacto .eyebrow { color:#BFE3D6; }
   .contacto .sub { color:#D9EEE8; }
   .contacto .btn.pri { background:var(--papel); color:var(--verde); border-color:var(--papel); }
@@ -81,10 +105,13 @@
     .hero, .duo { grid-template-columns:1fr; }
     .tres, .abierto { grid-template-columns:1fr; }
     .pasos { grid-template-columns:repeat(2,1fr); }
+    .poses { grid-template-columns:repeat(3,1fr); }
+    .rincones { grid-template-columns:repeat(2,1fr); }
     .caso { grid-template-columns:1fr; gap:6px; }
+    .caso .estado { text-align:left; }
     nav .links { display:none; }
   }
-  @media (max-width:520px) { .pasos { grid-template-columns:1fr; } .asistente { grid-template-columns:96px 1fr; } }
+  @media (max-width:520px) { .pasos { grid-template-columns:1fr; } .asistente { grid-template-columns:100px 1fr; } .poses { grid-template-columns:repeat(2,1fr); } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
@@ -138,13 +165,55 @@
   <p class="sub">Todo lo que se documenta en tu negocio queda disponible para las dos voces.</p>
   <div class="duo">
     <article class="asistente">
-      <img src="img/ton.webp" width="651" height="700" alt="" loading="lazy">
+      <img src="img/ton-explicando.webp" width="520" height="520" alt="Tón explicando algo con una tableta holográfica" loading="lazy">
       <div><p class="rol">Tón · guía</p><h3>Explica y orienta</h3><p>Responde cómo se hace cada cosa, paso a paso, con el lenguaje del equipo y con el proceso vigente.</p></div>
     </article>
     <article class="asistente">
-      <img src="img/bruma.webp" width="700" height="657" alt="" loading="lazy">
-      <div><p class="rol">Bruma · exploradora</p><h3>Pregunta y recoge</h3><p>Pide los datos que faltan, confirma antes de actuar y deja el registro listo para seguir.</p></div>
+      <img src="img/bruma-resolviendo.webp" width="520" height="520" alt="Bruma señalando un diagrama de flujo holográfico" loading="lazy">
+      <div><p class="rol">Bruma · exploradora</p><h3>Pregunta y resuelve</h3><p>Pide los datos que faltan, confirma antes de actuar y deja el registro listo para seguir.</p></div>
     </article>
+  </div>
+
+  <div class="estados">
+    <h3>Cómo se comportan en cada momento</h3>
+    <p class="sub">Cada estado del asistente tiene su gesto, para que el equipo entienda qué está pasando sin leer un mensaje técnico.</p>
+    <div class="poses">
+      <figure class="pose" style="margin:0"><img src="img/ton-saludo.webp" alt="Tón saluda" loading="lazy"><b>Tón</b><span>recibe</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/ton-pensando.webp" alt="Tón pensando" loading="lazy"><b>Tón</b><span>analiza</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/ton-trabajando.webp" alt="Tón armando un nido con cables" loading="lazy"><b>Tón</b><span>arma el proceso</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/ton-volando.webp" alt="Tón volando" loading="lazy"><b>Tón</b><span>entrega</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/ton-celebrando.webp" alt="Tón celebrando" loading="lazy"><b>Tón</b><span>listo</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/ton-error.webp" alt="Tón preocupado con una pluma doblada" loading="lazy"><b>Tón</b><span>avisa si algo falla</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/bruma-pensando.webp" alt="Bruma pensando con la mano en la barbilla" loading="lazy"><b>Bruma</b><span>cuestiona</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/bruma-trabajando.webp" alt="Bruma consultando datos en una tableta" loading="lazy"><b>Bruma</b><span>consulta datos</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/bruma-resolviendo.webp" alt="Bruma resolviendo con un diagrama" loading="lazy"><b>Bruma</b><span>resuelve</span></figure>
+      <figure class="pose" style="margin:0"><img src="img/bruma-celebrando.webp" alt="Bruma celebrando con los brazos arriba" loading="lazy"><b>Bruma</b><span>confirma</span></figure>
+    </div>
+  </div>
+</div></section>
+
+<figure class="escena banda">
+  <img src="img/azotea.webp" width="1600" height="900" alt="Tón saluda desde una azotea de Bogotá al atardecer; Bruma está a sus pies" loading="lazy">
+  <div class="texto"><div class="wrap">
+    <p class="eyebrow" style="color:#BFE3D6">Desde Bogotá</p>
+    <h2>Tecnología explicada desde la terraza.</h2>
+    <p>Tón es un copetón bogotano: vive en el andén, la antena y la terraza. Bruma viene del páramo. Juntos traducen la tecnología al idioma de quien usa el sistema.</p>
+  </div></div>
+</figure>
+
+<section><div class="wrap">
+  <p class="eyebrow">El lugar</p>
+  <h2>Un laboratorio con paisaje propio.</h2>
+  <p class="sub">El mundo de Tón y Bruma es la ciudad donde se construye el trabajo: cerros, ladrillo, cables y murales.</p>
+  <div class="rincones">
+    <img src="img/bogota.webp" alt="Bogotá al amanecer vista desde un cerro, con frailejones en primer plano" loading="lazy">
+    <img src="img/rincon-11.webp" alt="Terraza con antena y mural al atardecer" loading="lazy">
+    <img src="img/rincon-12.webp" alt="Esquina de barrio con un bus rojo y un cerro al fondo" loading="lazy">
+    <img src="img/rincon-21.webp" alt="Azotea con cables y antena, con la ciudad detrás" loading="lazy">
+  </div>
+  <div class="rincones" style="grid-template-columns:repeat(2,1fr)">
+    <img src="img/rincon-22.webp" alt="Calle mojada tras la lluvia con un mural de colibrí" loading="lazy" style="aspect-ratio:16/9">
+    <img src="img/azotea-fondo.webp" alt="Azotea vacía con la ciudad y el cerro al atardecer" loading="lazy" style="aspect-ratio:16/9">
   </div>
 </div></section>
 
@@ -182,6 +251,5 @@
 </div></section>
 
 <footer><div class="wrap">MRZ Labs · Tón &amp; Bruma</div></footer>
-
 </body>
 </html>
